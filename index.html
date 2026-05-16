@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موناليزا | مطعم وكافيه - باب توما، دمشق</title>
+
+    <!-- Google Fonts: Elegant Arabic & Latin -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@300;400;500;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #c4a747;
+            --gold-light: #e0c97f;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --charcoal: #1c1c1c;
+            --cream: #f5f2eb;
+            --white: #ffffff;
+            --burgundy: #8b1a2b;
+            --burgundy-light: #b32d3f;
+            --text-muted: #aaa;
+            --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --shadow-lux: 0 20px 40px rgba(0,0,0,0.5);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--cream);
+            line-height: 1.7;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+        }
+
+        .gold-text {
+            color: var(--gold);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== Navigation ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: transparent;
+            transition: background var(--transition), box-shadow var(--transition);
+            padding: 15px 0;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: color var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gold);
+            color: var(--darker) !important;
+            padding: 10px 20px !important;
+            border-radius: 50px;
+            font-weight: 700 !important;
+            transition: background var(--transition), transform var(--transition) !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--cream);
+            margin: 4px 0;
+            transition: var(--transition);
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1552566626-52f8b828add9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            animation: fadeUp 1.2s ease;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-family: 'Playfair Display', 'Cairo', serif;
+            color: var(--white);
+            margin-bottom: 20px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.7);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            color: var(--cream);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--burgundy);
+            color: var(--white);
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: background var(--transition), box-shadow var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .btn:hover {
+            background: var(--burgundy-light);
+            box-shadow: 0 10px 25px rgba(139, 26, 43, 0.4);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--darker);
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+            box-shadow: 0 10px 25px rgba(196, 167, 71, 0.4);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== Section Styling ===== */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: var(--gold);
+            margin: 15px auto 0;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* ===== About ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lux);
+            transition: transform 0.5s;
+        }
+
+        .about-img:hover img {
+            transform: scale(1.02);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--text-muted);
+        }
+
+        .features {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-item i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        /* ===== Menu ===== */
+        #menu {
+            background-color: var(--darker);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--gold);
+            color: var(--darker);
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-card {
+            background: var(--charcoal);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            transition: transform var(--transition), box-shadow var(--transition);
+            border-top: 3px solid transparent;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.6);
+            border-top: 3px solid var(--gold);
+        }
+
+        .menu-card h4 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--white);
+        }
+
+        .menu-card .description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .menu-card .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .price span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-right: 5px;
+        }
+
+        /* ===== Gallery ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s;
+            display: block;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(196,167,71,0.2);
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* ===== Contact ===== */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .contact-info i {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-left: 10px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .contact-info div {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .map-container {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lux);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: var(--cream);
+            background: var(--charcoal);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            transition: all var(--transition);
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--darker);
+            transform: translateY(-5px);
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background: var(--darker);
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-muted);
+            border-top: 1px solid #333;
+        }
+
+        /* ===== Scroll to Top ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--gold);
+            color: var(--darker);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            transition: var(--transition);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-grid, .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 0;
+                height: 100vh;
+                width: 250px;
+                background: var(--darker);
+                flex-direction: column;
+                padding: 80px 30px;
+                gap: 20px;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+                z-index: 1001;
+            }
+
+            .features {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Monalisa</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#menu">المنيو</a></li>
+                <li><a href="#gallery">المعرض</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+                <li><a href="tel:0955449907" class="nav-cta">احجز الآن</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>مطعم <span>موناليزا</span></h1>
+            <p>أجواء دمشقية أصيلة مع نكهات شرقية وغربية في قلب باب توما</p>
+            <a href="#menu" class="btn btn-gold">استعرض المنيو</a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>قصتنا</h2>
+                <p>أكثر من مجرد مطعم.. تجربة متكاملة</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="جلسات موناليزا">
+                </div>
+                <div class="about-text">
+                    <h3>موناليزا <span class="gold-text">باب توما</span></h3>
+                    <p>في دخلة العازرية جانب مدرسة المنصور، نقدم لكم مزيجاً فريداً من المطبخ السوري العريق والأطباق العالمية، في بيت عربي تقليدي يعبق برائحة الياسمين والتاريخ.</p>
+                    <p>نفتح أبوابنا للفطور والغداء والعشاء، مع جلسات أركيلة راقية، مشروبات خاصة، وخدمة صف سيارات لكامل راحتكم.</p>
+                    <div class="features">
+                        <div class="feature-item">
+                            <i class="fas fa-utensils"></i>
+                            <h4>مطبخ متنوع</h4>
+                            <p>شرقي وغربي</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-smoking"></i>
+                            <h4>أركيلة</h4>
+                            <p>نكهات مميزة</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-car"></i>
+                            <h4>صف سيارات</h4>
+                            <p>خدمة متوفرة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>المنيو</h2>
+                <p>اختيارات تلبي جميع الأذواق</p>
+            </div>
+            <div class="menu-tabs">
+                <button class="tab-btn active" data-category="breakfast">فطور</button>
+                <button class="tab-btn" data-category="appetizers">مقبلات</button>
+                <button class="tab-btn" data-category="grills">مشاوي</button>
+                <button class="tab-btn" data-category="mains">أطباق رئيسية</button>
+                <button class="tab-btn" data-category="drinks">مشروبات</button>
+                <button class="tab-btn" data-category="shisha">أركيلة</button>
+            </div>
+            <div class="menu-items" id="menuContainer">
+                <!-- Dynamic content injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>معرض الصور</h2>
+                <p>لمحات من أجوائنا وأطباقنا</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=634&q=80" alt="طبق"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="جلسات داخلية"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=634&q=80" alt="مقبلات شرقية"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1547573854-74d2a71d0826?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="شاي"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=624&q=80" alt="فطور"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1579027989536-b7b1f875659b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="أركيلة"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>تواصل معنا</h2>
+                <p>يسعدنا استقبال استفساراتكم وحجوزاتكم</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>باب توما، دخلة العازرية، جانب مدرسة المنصور، دمشق القديمة</span>
+                    </div>
+                    <div>
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:0955449907" style="color:var(--cream); text-decoration:none;">0955449907</a>
+                    </div>
+                    <div>
+                        <i class="fas fa-clock"></i>
+                        <span>يومياً من 9:00 صباحاً حتى 12:00 منتصف الليل</span>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                    <a href="tel:0955449907" class="btn btn-gold" style="margin-top:25px;">احجز طاولتك</a>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3326.807269905924!2d36.3155!3d33.5123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1518e6f5e7d8a4b7%3A0x3a8c54b2a2f8b7e0!2z2KfZhNmF2YbZitin2Kog2KfZhNi52LHYqNmK2Kkg2KfZhNiz2YjYs9mK2Kkg2KfZhNi52YjYr9mK2Kkg2YTZiNmF2KfYt9mE!5e0!3m2!1sar!2s!4v1616678901234" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    <!-- استبدل باحداثيات دقيقة إذا توفرت -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 مطعم موناليزا - جميع الحقوق محفوظة | صُمم بحب في دمشق</p>
+    </footer>
+
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // Menu Data
+        const menuData = {
+            breakfast: [
+                { name: "مناقيش زعتر", desc: "عجينة طازة مع زعتر بلدي وزيت زيتون", price: "18,000" },
+                { name: "مناقيش جبنة", desc: "جبنة عكاوي مشكلة", price: "22,000" },
+                { name: "فول مدمس", desc: "فول مدمس مع ليمون وطحينة", price: "20,000" },
+                { name: "حمص بيروتي", desc: "حمص مع صنوبر ولحمة مفرومة", price: "25,000" },
+                { name: "لبنة وعسل", desc: "لبنة بلدية مع عسل طبيعي", price: "15,000" }
+            ],
+            appetizers: [
+                { name: "متبل", desc: "باذنجان مشوي مع طحينة ولبن", price: "22,000" },
+                { name: "بابا غنوج", desc: "باذنجان مع دبس رمان وجوز", price: "24,000" },
+                { name: "تبولة", desc: "برغل ناعم مع بقدونس وطماطم", price: "20,000" },
+                { name: "فتوش", desc: "خبز مقلي مع خضار ودبس رمان", price: "22,000" },
+                { name: "محمرة", desc: "فليفلة حلوة مع جوز وزيت زيتون", price: "25,000" }
+            ],
+            grills: [
+                { name: "مشاوي مشكلة", desc: "لحمة، دجاج، كفتة مع رز أو برغل", price: "45,000" },
+                { name: "كباب حلبي", desc: "كباب لحم غنم مع بهارات خاصة", price: "40,000" },
+                { name: "شيش طاووق", desc: "قطع دجاج متبلة مشوية", price: "35,000" },
+                { name: "عرايس لحمة", desc: "خبز محشي لحمة مفرومة", price: "28,000" }
+            ],
+            mains: [
+                { name: "رز بسمتي", desc: "أرز طويل الحبة مع مكسرات", price: "12,000" },
+                { name: "برغل", desc: "برغل خشن مع شعرية", price: "10,000" },
+                { name: "بطاطا مقلية", desc: "بطاطا طازة مقلية", price: "10,000" },
+                { name: "فريكة", desc: "فريكة مع لوز وصنوبر", price: "15,000" }
+            ],
+            drinks: [
+                { name: "عصير ليمون", desc: "ليمون طازج مع نعنع", price: "8,000" },
+                { name: "كوكتيل فواكه", desc: "موسمي طازج", price: "12,000" },
+                { name: "قهوة عربي", desc: "قهوة هيل سادة/وسط", price: "7,000" },
+                { name: "شاي كرك", desc: "شاي مع حليب وبهارات", price: "9,000" }
+            ],
+            shisha: [
+                { name: "أركيلة نكهات", desc: "تفاحتين، ليمون، عنب، كيوي", price: "18,000" },
+                { name: "أركيلة خاصة", desc: "رأس فواكه طازجة مع نكهة", price: "25,000" }
+            ]
+        };
+
+        const menuContainer = document.getElementById('menuContainer');
+        const tabButtons = document.querySelectorAll('.tab-btn');
+
+        function renderMenu(category) {
+            const items = menuData[category];
+            menuContainer.innerHTML = items.map(item => `
+                <div class="menu-card">
+                    <h4>${item.name}</h4>
+                    <p class="description">${item.desc}</p>
+                    <p class="price">${item.price} <span>ل.س</span></p>
+                </div>
+            `).join('');
+        }
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                tabButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const category = this.dataset.category;
+                renderMenu(category);
+            });
+        });
+
+        // Initial render
+        renderMenu('breakfast');
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Scroll to top button
+            const scrollTopBtn = document.getElementById('scrollTop');
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Scroll to top
+        document.getElementById('scrollTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
